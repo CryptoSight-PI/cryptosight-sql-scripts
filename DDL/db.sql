@@ -56,6 +56,7 @@ create table usuario_farm(
 	id int auto_increment primary key,
     id_usuario int not null,
     id_farm int not null,
+    unique(id_usuario, id_farm),
     constraint fk_usuario_farm_usuario foreign key(id_usuario) references usuario(id),
     constraint fk_usuario_farm_farm foreign key(id_farm) references farm(id)
 );
@@ -67,7 +68,7 @@ create table maquina (
     fabricante varchar(50) not null,
     tipo varchar(20) not null,
     criptomoeda varchar(30) not null,
-    id_farm int,
+    id_farm int not null,
     constraint fk_maquina_farm foreign key (id_farm) references farm(id)
 );
 
@@ -79,11 +80,12 @@ create table componente(
 
 create table maquina_componente(
 	id int auto_increment primary key,
-    id_maquina int,
-    id_componente int,
+    id_maquina int not null,
+    id_componente int not null,
     limite_max double,
     limite_min double,
     monitorado bit,
+    unique(id_maquina, id_componente),
      constraint fk_mc_maquina foreign key (id_maquina) references maquina(id),
      constraint fk_mc_componente foreign key (id_componente) references componente(id)
     );
