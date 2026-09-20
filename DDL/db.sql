@@ -38,7 +38,9 @@ create table farm(
     id_empresa int,
     id_endereco int,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
-    constraint fk_farm_endereco foreign key(id_endereco) references endereco(id)
+    constraint fk_farm_endereco foreign key(id_endereco) references endereco(id),
+    index idx_farm_empresa (id_empresa),
+    index idx_farm_endereco (id_endereco)
 );
 
 create table usuario (
@@ -49,16 +51,17 @@ create table usuario (
 	email varchar(70) not null unique,
 	senha varchar(255) not null,
     id_empresa int not null,
-    constraint fk_usuario_empresa foreign key (id_empresa) references empresa(id)
+    constraint fk_usuario_empresa foreign key (id_empresa) references empresa(id),
+    index idx_usuario_empresa (id_empresa)
 );
 
 create table usuario_farm(
-	id int auto_increment primary key,
     id_usuario int not null,
     id_farm int not null,
-    unique(id_usuario, id_farm),
+    primary key(id_usuario, id_farm),
     constraint fk_usuario_farm_usuario foreign key(id_usuario) references usuario(id),
-    constraint fk_usuario_farm_farm foreign key(id_farm) references farm(id)
+    constraint fk_usuario_farm_farm foreign key(id_farm) references farm(id),
+    index idx_uf_farm (id_farm)
 );
 
 create table maquina (
@@ -69,7 +72,8 @@ create table maquina (
     tipo varchar(20) not null,
     criptomoeda varchar(30) not null,
     id_farm int not null,
-    constraint fk_maquina_farm foreign key (id_farm) references farm(id)
+    constraint fk_maquina_farm foreign key (id_farm) references farm(id),
+    index idx_maquina_farm (id_farm)
 );
 
 create table componente(
@@ -87,7 +91,8 @@ create table maquina_componente(
     monitorado bit,
     unique(id_maquina, id_componente),
      constraint fk_mc_maquina foreign key (id_maquina) references maquina(id),
-     constraint fk_mc_componente foreign key (id_componente) references componente(id)
+     constraint fk_mc_componente foreign key (id_componente) references componente(id),
+     index idx_mc_componente (id_componente)
     );
 
 
