@@ -28,7 +28,7 @@ create table empresa(
    	email varchar(70) not null unique,
     nome_fantasia varchar(50),
     cnpj char(14) unique,
-    id_endereco int,
+    id_endereco int unique,
     constraint fk_empresa_endereco foreign key(id_endereco) references endereco(id)
 );
 
@@ -36,7 +36,7 @@ create table farm(
 	id int auto_increment primary key,
     nome varchar(50),
     id_empresa int,
-    id_endereco int,
+    id_endereco int unique,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
     constraint fk_farm_endereco foreign key(id_endereco) references endereco(id),
     index idx_farm_empresa (id_empresa),
