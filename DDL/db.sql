@@ -16,7 +16,7 @@ create table endereco(
     logradouro varchar(50),
     numero varchar(10),
     complemento varchar(30),
-    sede bit not null,
+    sede tinyint not null,
     constraint fk_endereco_uf foreign key (id_uf) references uf(id)
 );
 
@@ -86,9 +86,9 @@ create table maquina_componente(
 	id int auto_increment primary key,
     id_maquina int not null,
     id_componente int not null,
-    limite_max double,
-    limite_min double,
-    monitorado bit,
+    limite_max decimal(10 , 2),
+    limite_min decimal(10 , 2),
+    monitorado tinyint,
     unique(id_maquina, id_componente),
      constraint fk_mc_maquina foreign key (id_maquina) references maquina(id),
      constraint fk_mc_componente foreign key (id_componente) references componente(id),
