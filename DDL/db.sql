@@ -4,7 +4,9 @@ use cryptosight;
 create table uf(
 	id int auto_increment primary key,
     nome varchar(40),
-    sigla char(2)
+    sigla char(2),
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp
 );
 
 create table endereco(
@@ -17,6 +19,8 @@ create table endereco(
     numero varchar(10),
     complemento varchar(30),
     sede tinyint not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint fk_endereco_uf foreign key (id_uf) references uf(id)
 );
 
@@ -29,6 +33,8 @@ create table empresa(
     nome_fantasia varchar(50),
     cnpj char(14) unique,
     id_endereco int unique,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint fk_empresa_endereco foreign key(id_endereco) references endereco(id)
 );
 
@@ -37,6 +43,8 @@ create table farm(
     nome varchar(50),
     id_empresa int,
     id_endereco int unique,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
     constraint fk_farm_endereco foreign key(id_endereco) references endereco(id),
     index idx_farm_empresa (id_empresa),
@@ -51,6 +59,8 @@ create table usuario (
 	email varchar(70) not null unique,
 	senha varchar(255) not null,
     id_empresa int not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint fk_usuario_empresa foreign key (id_empresa) references empresa(id),
     index idx_usuario_empresa (id_empresa)
 );
@@ -58,6 +68,8 @@ create table usuario (
 create table usuario_farm(
     id_usuario int not null,
     id_farm int not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     primary key(id_usuario, id_farm),
     constraint fk_usuario_farm_usuario foreign key(id_usuario) references usuario(id),
     constraint fk_usuario_farm_farm foreign key(id_farm) references farm(id),
@@ -70,8 +82,9 @@ create table maquina (
     modelo varchar(50) not null,
     fabricante varchar(50) not null,
     tipo varchar(20) not null,
-    criptomoeda varchar(30) not null,
     id_farm int not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint fk_maquina_farm foreign key (id_farm) references farm(id),
     index idx_maquina_farm (id_farm)
 );
@@ -79,7 +92,9 @@ create table maquina (
 create table componente(
 	id int auto_increment primary key,
 	nome varchar(30),
-    medida varchar(30)
+    medida varchar(30),
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp
 );
 
 create table maquina_componente(
@@ -89,10 +104,32 @@ create table maquina_componente(
     limite_max decimal(10 , 2),
     limite_min decimal(10 , 2),
     monitorado tinyint,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
     unique(id_maquina, id_componente),
      constraint fk_mc_maquina foreign key (id_maquina) references maquina(id),
      constraint fk_mc_componente foreign key (id_componente) references componente(id),
      index idx_mc_componente (id_componente)
+    );
+    
+    create table criptomoeda(
+    id int primary key auto_increment,
+    nome varchar(100),
+    simbolo varchar(20) unique,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp
+    );
+    
+    create table maquina_criptomoeda(
+    id int primary key auto_increment,
+    id_maquina int,
+    id_criptomoeda int,
+    data_inicio datetime,
+    data_fim datetime,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint fk_mcrpt_maquina foreign key (id_maquina) references maquina (id),
+    constraint fk_mcrpt_criptomoeda foreign key (id_criptomoeda) references criptomoeda (id)
     );
 
 
