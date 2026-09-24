@@ -124,8 +124,6 @@ create table maquina_componente(
     id int primary key auto_increment,
     id_maquina int,
     id_criptomoeda int,
-    data_inicio datetime,
-    data_fim datetime,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint fk_mcrpt_maquina foreign key (id_maquina) references maquina (id),
