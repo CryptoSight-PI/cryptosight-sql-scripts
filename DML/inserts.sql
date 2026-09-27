@@ -58,10 +58,10 @@ select * from componente;
 
 insert into maquina_componente values(1, 1, 1, 95.00, 10.00, 1, default, default),      
 (2, 1, 2, 1000.00, 10.00, 1, default, default),   
-(3, 1, 3, 95.00, 0.00, 0, default, default),      
+(3, 1, 3, 95.00, 0.00, 1, default, default),      
 (4, 1, 4, 700.00, 0.00, 1, default, default),     
 (5, 1, 5, 90.00, 0.00, 1, default, default),     
-(6, 1, 6, 96.00, 0.00, 0, default, default),       
+(6, 1, 6, 96.00, 0.00, 1, default, default),       
 (7, 1, 7, 4500.00, 600.00, 1, default, default),  
 (8, 1, 8, 80.00, 30.00, 1, default, default);
 

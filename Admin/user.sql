@@ -1,4 +1,5 @@
-use cryptosight;;
+-- use o root para criar o usuario
+use cryptosight;
 
 create user 'crypto_user'@'%' identified by 'sptech';
 
