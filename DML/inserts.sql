@@ -1,3 +1,6 @@
+-- PARA TESTE NO INSERT DA MÁQUINA COLOQUE O MAC DO SEU DISPOSITIVO
+
+use cryptosight;
 INSERT INTO uf (nome, sigla) VALUES
 ('Acre', 'AC'),
 ('Alagoas', 'AL'),
@@ -29,3 +32,41 @@ INSERT INTO uf (nome, sigla) VALUES
 
 insert into empresa (razao_social, senha, telefone, email, nome_fantasia, cnpj) values
 ('cryptosight LTDA','1234','11987654321', 'crypto@sight.com' ,'CryptoSight', 12345678910110);
+
+
+
+select * from empresa;
+
+insert into farm values (1, "cryptosight farm 1", 1, null, default, default);
+
+select * from farm;
+
+-- coloca seu mac adress aqui
+insert into maquina values (1, "xx:xx:xx:xx:xx", "Asic-crypto", "cryptosight", "asic miner", 1, default, default);
+
+
+insert into componente values (1, 'CPU', '%', default, default),
+(2 , 'Rede', 'Mbps', default, default),
+(3, 'RAM', '%', default, default),
+(4 , 'Disco', 'GB', default, default),
+(5, 'GPU', '%', default, default),
+(6, 'Swap', 'GB', default, default),
+(7, 'Ventoinha', 'RPM', default, default),
+(8, 'Temperatura', '°C', default, default);
+
+select * from componente;
+
+insert into maquina_componente values(1, 1, 1, 95.00, 10.00, 1, default, default),      
+(2, 1, 2, 1000.00, 10.00, 1, default, default),   
+(3, 1, 3, 95.00, 0.00, 0, default, default),      
+(4, 1, 4, 700.00, 0.00, 1, default, default),     
+(5, 1, 5, 90.00, 0.00, 1, default, default),     
+(6, 1, 6, 96.00, 0.00, 0, default, default),       
+(7, 1, 7, 4500.00, 600.00, 1, default, default),  
+(8, 1, 8, 80.00, 30.00, 1, default, default);
+
+select * from maquina_componente;
+
+select e.id , m.mac_address from empresa e join farm f on f.id_empresa = e.id join maquina m on m.id_farm = f.id where m.mac_address = 'xx:xx:xx:xx:xx';
+
+select c.nome from empresa e join farm f on f.id_empresa = e.id join maquina m on m.id_farm = f.id join maquina_componente mc on mc.id_maquina = m.id join componente c on c.id = mc.id_componente where m.mac_address = 'xx:xx:xx:xx:xx' and mc.monitorado = 1;
