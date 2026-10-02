@@ -90,16 +90,16 @@ create table maquina_componente(
 
 
 
--- create table alerta (
---     id int auto_increment primary key,
---     id_mc int not null,
---     descricao varchar(255),
---     severidade varchar(20) not null,
---     valor_detectado decimal(10,2),
---     data_hora_detectado datetime not null,
---     status varchar(10) not null, 
---     data_hota_resolvido datetime null,
---     constraint chk_status check (status in('resolvido', 'a resolver')),
---     constraint fk_alerta_mc foreign key (id_mc) references maquina_componente
---     (id)
--- );
+create table alerta (
+     id int auto_increment primary key,
+     id_mc int not null,
+     descricao varchar(255),
+     severidade varchar(20) not null,
+     valor_detectado decimal(10,2),
+     data_hora_detectado datetime not null,
+     status varchar(10) not null, 
+     data_hota_resolvido datetime null,
+     constraint chk_status check (status in('resolvido', 'a resolver')),
+     constraint fk_alerta_mc foreign key (id_mc) references maquina_componente
+     (id)
+ );
