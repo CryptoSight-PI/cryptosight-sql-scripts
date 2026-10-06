@@ -32,6 +32,8 @@ create table empresa(
    	email varchar(70) not null unique,
     nome_fantasia varchar(50),
     cnpj char(14) unique,
+    token_jira varchar(2500),
+    url_jira varchar(2500), 
     id_endereco int unique,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
