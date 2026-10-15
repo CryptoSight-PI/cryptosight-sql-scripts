@@ -78,17 +78,27 @@ create table usuario_farm(
     index idx_uf_farm (id_farm)
 );
 
+create table sessao (
+	id int primary key auto_increment,
+    nome varchar(80),
+    descricao varchar(244),
+    id_farm int not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint fk_sessao_farm foreign key (id_farm) references farm (id)
+);
+
 create table maquina (
     id int auto_increment primary key,
     mac_address char(17) not null unique,
     modelo varchar(50) not null,
     fabricante varchar(50) not null,
     tipo varchar(20) not null,
-    id_farm int not null,
+    id_sessao int not null,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
-    constraint fk_maquina_farm foreign key (id_farm) references farm(id),
-    index idx_maquina_farm (id_farm)
+    constraint fk_maquina_sessao foreign key (id_sessao) references sessao(id),
+    index idx_maquina_sessao (id_sessao)
 );
 
 create table componente(

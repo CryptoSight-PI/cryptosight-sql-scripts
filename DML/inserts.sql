@@ -41,8 +41,10 @@ insert into farm values (1, "cryptosight farm 1", 1, null, default, default);
 
 select * from farm;
 
+insert into sessao values (1 , "corredor A" , "lado esquerdo da entrada" , 1 , default , default);
+
 -- coloca seu mac adress aqui
-insert into maquina values (1, "xx:xx:xx:xx:xx", "Asic-crypto", "cryptosight", "asic miner", 1, default, default);
+insert into maquina values (1, "xx:xx:xx:xx:xx:xx", "Asic-crypto", "cryptosight", "asic miner", 1, default, default);
 
 
 insert into componente values (1, 'CPU', '%', default, default),
@@ -67,6 +69,9 @@ insert into maquina_componente values(1, 1, 1, 95.00, 10.00, 1, default, default
 
 select * from maquina_componente;
 
-select e.id , m.mac_address from empresa e join farm f on f.id_empresa = e.id join maquina m on m.id_farm = f.id where m.mac_address = 'xx:xx:xx:xx:xx';
+select * from sessao;
+select * from maquina;
 
-select c.nome from empresa e join farm f on f.id_empresa = e.id join maquina m on m.id_farm = f.id join maquina_componente mc on mc.id_maquina = m.id join componente c on c.id = mc.id_componente where m.mac_address = 'xx:xx:xx:xx:xx' and mc.monitorado = 1;
+select e.id , m.mac_address from empresa e join farm f on f.id_empresa = e.id join sessao s on s.id_farm = f.id join maquina m on m.id_sessao = s.id where m.mac_address = 'xx:xx:xx:xx:xx:xx';
+
+select c.nome from empresa e join farm f on f.id_empresa = e.id join sessao s on s.id_farm = f.id join maquina m on m.id_sessao = s.id join maquina_componente mc on mc.id_maquina = m.id join componente c on c.id = mc.id_componente where m.mac_address = 'xx:xx:xx:xx:xx:xx' and mc.monitorado = 1;
