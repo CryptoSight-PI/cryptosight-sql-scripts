@@ -30,6 +30,19 @@ INSERT INTO uf (nome, sigla) VALUES
 ('Sergipe', 'SE'),
 ('Tocantins', 'TO');
 
+insert into criptomoeda (nome , simbolo) values 
+('Bitcoin', 'BTC'),
+('Ethereum', 'ETH'),
+('Litecoin', 'LTC'),
+('Dogecoin', 'DOGE'),
+('Monero', 'XMR'),
+('Ravencoin', 'RVN'),
+('Ethereum Classic', 'ETC'),
+('Zcash', 'ZEC'),
+('Kaspa', 'KAS'),
+('Ergo', 'ERG');
+
+
 insert into empresa (razao_social, senha, telefone, email, nome_fantasia, cnpj) values
 ('cryptosight LTDA','1234','11987654321', 'crypto@sight.com' ,'CryptoSight', 12345678910110);
 
