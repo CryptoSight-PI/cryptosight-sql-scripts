@@ -118,7 +118,6 @@ create table maquina_componente(
     monitorado tinyint,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
-    unique(id_maquina, id_componente),
      constraint fk_mc_maquina foreign key (id_maquina) references maquina(id),
      constraint fk_mc_componente foreign key (id_componente) references componente(id),
      index idx_mc_componente (id_componente)
