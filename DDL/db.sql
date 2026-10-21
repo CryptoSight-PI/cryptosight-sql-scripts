@@ -9,19 +9,26 @@ create table uf(
     atualizacao timestamp default current_timestamp on update current_timestamp
 );
 
+create table cep(
+	cep char(8) primary key,
+    logradouro varchar(100),
+    bairro varchar(50),
+    cidade varchar(50),
+    id_uf int not null,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint fk_cep_uf foreign key(id_uf) references uf(id)
+);
+
 create table endereco(
 	id int auto_increment primary key,
     cep char(8),
-    id_uf int,
-    cidade varchar(50),
-    bairro varchar(50),
-    logradouro varchar(50),
     numero varchar(10),
     complemento varchar(30),
     sede tinyint not null,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
-    constraint fk_endereco_uf foreign key (id_uf) references uf(id)
+    constraint fk_endereco_cep foreign key (cep) references cep(cep)
 );
 
 create table empresa(
@@ -143,16 +150,16 @@ create table maquina_componente(
 
 
 
--- create table alerta (
---     id int auto_increment primary key,
---     id_mc int not null,
---     descricao varchar(255),
---     severidade varchar(20) not null,
---     valor_detectado decimal(10,2),
---     data_hora_detectado datetime not null,
---     status varchar(10) not null, 
---     data_hota_resolvido datetime null,
---     constraint chk_status check (status in('resolvido', 'a resolver')),
---     constraint fk_alerta_mc foreign key (id_mc) references maquina_componente
---     (id)
--- );
+create table alerta (
+     id int auto_increment primary key,
+     id_mc int not null,
+     descricao varchar(255),
+     severidade varchar(20) not null,
+     valor_detectado decimal(10,2),
+     data_hora_detectado datetime not null,
+     status varchar(10) not null, 
+     data_hora_resolvido datetime null,
+     constraint chk_status check (status in('resolvido', 'a resolver')),
+     constraint fk_alerta_mc foreign key (id_mc) references maquina_componente(id),
+     index idx_alerta_mc (id_mc)
+);
