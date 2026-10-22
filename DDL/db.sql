@@ -62,7 +62,7 @@ create table farm(
 
 create table usuario (
 	id int auto_increment primary key,
-	nome varchar(50) not null,
+	nome varchar(50),
     cargo varchar(30),
     cpf char(11) not null unique,
 	email varchar(70) not null unique,
