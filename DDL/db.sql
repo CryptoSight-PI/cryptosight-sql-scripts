@@ -62,11 +62,11 @@ create table farm(
 
 create table usuario (
 	id int auto_increment primary key,
-	nome varchar(50),
+	nome varchar(50) not null,
     cargo varchar(30),
     cpf char(11) not null unique,
 	email varchar(70) not null unique,
-	senha varchar(255) not null,
+	senha varchar(255),
     id_empresa int not null,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
