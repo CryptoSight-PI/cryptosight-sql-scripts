@@ -57,7 +57,7 @@ select * from farm;
 insert into sessao values (1 , "corredor A" , "lado esquerdo da entrada" , 1 , default , default);
 
 -- coloca seu mac adress aqui
-insert into maquina values (1, "xx:xx:xx:xx:xx:xx", "Asic-crypto", "cryptosight", "asic miner", 1, default, default);
+insert into maquina values (1, "14:13:33:89:5d:4b", "Asic-crypto", "cryptosight", "asic miner", 1, default, default);
 
 
 insert into componente values (1, 'CPU', '%', default, default),
