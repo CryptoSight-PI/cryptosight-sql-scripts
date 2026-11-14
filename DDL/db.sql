@@ -46,7 +46,7 @@ create table farm(
     id_empresa int,
     id_endereco int unique,
     aluguel double default 0.0,
-    dia_pagamento_aluguel tinyint not null,
+    dia_pagamento_aluguel tinyint,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
