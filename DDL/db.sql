@@ -46,6 +46,7 @@ create table farm(
     nome varchar(50),
     id_empresa int,
     id_endereco int unique,
+    aluguel double default 0.0,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
@@ -158,4 +159,16 @@ create table alerta (
 	constraint chk_status check (status in('resolvido', 'a resolver')),
 	constraint fk_alerta_mc foreign key (id_mc) references maquina_componente(id),
 	index idx_alerta_mc (id_mc)
+);
+
+create table pagamento (
+	id int auto_increment primary key,
+    id_usuario int not null,
+    id_farm int not null,
+	valor double not null,
+    categoria varchar(25),
+    data_hora_pagamento timestamp default current_timestamp,
+    constraint chk_categoria check (categoria in('Local de Farm comprado', 'Componente comprado', 'Rig comprada', 'Componente trocado')),
+    constraint fk_pagamento_responsavel foreign key(id_usuario) references usuario(id),
+    constraint fk_pagamento_farm foreign key(id_farm) references farm(id)
 );
