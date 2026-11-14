@@ -1,4 +1,3 @@
-
 create database cryptosight;
 use cryptosight;
 
@@ -47,10 +46,12 @@ create table farm(
     id_empresa int,
     id_endereco int unique,
     aluguel double default 0.0,
+    dia_pagamento_aluguel tinyint not null,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
     constraint fk_farm_endereco foreign key(id_endereco) references endereco(id),
+    constraint chk_dia_pagamento check (dia_pagamento_aluguel between 1 and 31),
     index idx_farm_empresa (id_empresa),
     index idx_farm_endereco (id_endereco)
 );
