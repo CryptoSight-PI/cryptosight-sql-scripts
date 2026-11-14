@@ -1,4 +1,3 @@
-
 create database cryptosight;
 use cryptosight;
 
@@ -46,10 +45,13 @@ create table farm(
     nome varchar(50),
     id_empresa int,
     id_endereco int unique,
+    aluguel decimal(12,2) default 0.0,
+    dia_pagamento_aluguel tinyint,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint fk_farm_empresa foreign key (id_empresa) references empresa(id),
     constraint fk_farm_endereco foreign key(id_endereco) references endereco(id),
+    constraint chk_dia_pagamento check (dia_pagamento_aluguel between 1 and 31),
     index idx_farm_empresa (id_empresa),
     index idx_farm_endereco (id_endereco)
 );
@@ -158,4 +160,18 @@ create table alerta (
 	constraint chk_status check (status in('resolvido', 'a resolver')),
 	constraint fk_alerta_mc foreign key (id_mc) references maquina_componente(id),
 	index idx_alerta_mc (id_mc)
+);
+
+create table pagamento (
+	id int auto_increment primary key,
+    id_usuario int not null,
+    id_farm int not null,
+	valor double not null,
+    categoria varchar(25),
+    data_hora_pagamento timestamp default current_timestamp,
+    criacao timestamp default current_timestamp,
+	atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint chk_categoria check (categoria in('Local de Farm comprado', 'Componente comprado', 'Rig comprada', 'Componente trocado')),
+    constraint fk_pagamento_responsavel foreign key(id_usuario) references usuario(id),
+    constraint fk_pagamento_farm foreign key(id_farm) references farm(id)
 );
