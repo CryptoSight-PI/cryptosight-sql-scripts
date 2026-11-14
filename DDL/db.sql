@@ -45,7 +45,7 @@ create table farm(
     nome varchar(50),
     id_empresa int,
     id_endereco int unique,
-    aluguel double default 0.0,
+    aluguel decimal(12,2) default 0.0,
     dia_pagamento_aluguel tinyint,
     criacao timestamp default current_timestamp,
     atualizacao timestamp default current_timestamp on update current_timestamp,
@@ -169,6 +169,8 @@ create table pagamento (
 	valor double not null,
     categoria varchar(25),
     data_hora_pagamento timestamp default current_timestamp,
+    criacao timestamp default current_timestamp,
+	atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint chk_categoria check (categoria in('Local de Farm comprado', 'Componente comprado', 'Rig comprada', 'Componente trocado')),
     constraint fk_pagamento_responsavel foreign key(id_usuario) references usuario(id),
     constraint fk_pagamento_farm foreign key(id_farm) references farm(id)
