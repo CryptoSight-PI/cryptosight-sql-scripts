@@ -104,6 +104,19 @@ create table maquina (
     index idx_maquina_sessao (id_sessao)
 );
 
+create table coleta_rede (
+    id bigint auto_increment primary key,
+    id_maquina int not null,
+    latencia_ms decimal(8,2),
+    jitter_ms decimal(8,2),
+    perda_pct decimal(5,2),
+    data_hora_coleta datetime not null default current_timestamp,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint fk_coleta_maquina foreign key (id_maquina) references maquina(id),
+    index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
+);
+
 create table componente(
 	id int auto_increment primary key,
 	nome varchar(30),
@@ -166,7 +179,7 @@ create table pagamento (
 	id int auto_increment primary key,
     id_usuario int not null,
     id_farm int not null,
-	valor double not null,
+	valor decimal(12,2) not null,
     categoria varchar(25),
     data_hora_pagamento timestamp default current_timestamp,
     criacao timestamp default current_timestamp,
