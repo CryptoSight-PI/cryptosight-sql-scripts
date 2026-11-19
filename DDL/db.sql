@@ -117,6 +117,23 @@ create table coleta_rede (
     index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
 );
 
+create table medicao_rede (
+	id int auto_increment,
+    id_farm int,
+    latencia_pool int,
+    latencia_dns int,
+    latencia_gateway int,
+    timestamp_medicao datetime,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint pk_id_id_farm primary key (id, id_farm),
+    constraint fk_id_farm foreign key (id_farm) references farm(id),
+	index idx_timestamp (timestamp_medicao)
+) auto_increment = 100;
+
+
+
+
 create table componente(
 	id int auto_increment primary key,
 	nome varchar(30),
