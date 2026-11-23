@@ -168,6 +168,7 @@ create table alerta (
 	data_hora_detectado datetime not null,
 	status varchar(10) not null, 
 	data_hora_resolvido datetime null,
+	chave_jira varchar(20),
 	criacao timestamp default current_timestamp,
 	atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint chk_status check (status in('resolvido', 'a resolver')),
