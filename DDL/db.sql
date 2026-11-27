@@ -159,8 +159,7 @@ create table maquina_componente(
 
 
 
-create table alerta (
-	id int auto_increment primary key,
+id int auto_increment primary key,
 	id_mc int not null,
 	descricao varchar(255),
 	severidade varchar(20) not null,
@@ -169,11 +168,19 @@ create table alerta (
 	status varchar(10) not null, 
 	data_hora_resolvido datetime null,
 	chave_jira varchar(20),
+	e_reincidente tinyint(1) not null default 0,
+	id_alerta_principal int null,
 	criacao timestamp default current_timestamp,
 	atualizacao timestamp default current_timestamp on update current_timestamp,
 	constraint chk_status check (status in('resolvido', 'a resolver')),
+	constraint chk_reincidente check (
+		(e_reincidente = 0 and id_alerta_principal is null)
+		or (e_reincidente = 1 and id_alerta_principal is not null)
+	),
 	constraint fk_alerta_mc foreign key (id_mc) references maquina_componente(id),
-	index idx_alerta_mc (id_mc)
+	constraint fk_alerta_principal foreign key (id_alerta_principal) references alerta(id),
+	index idx_alerta_mc (id_mc),
+	index idx_alerta_principal (id_alerta_principal)
 );
 
 create table pagamento (
