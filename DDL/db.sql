@@ -139,7 +139,7 @@ create table maquina_componente(
      index idx_mc_componente (id_componente)
     );
     
-    create table criptomoeda(
+create table criptomoeda(
     id int primary key auto_increment,
     nome varchar(100),
     simbolo varchar(20) unique,
@@ -147,7 +147,7 @@ create table maquina_componente(
     atualizacao timestamp default current_timestamp on update current_timestamp
     );
     
-    create table maquina_criptomoeda(
+create table maquina_criptomoeda(
     id int primary key auto_increment,
     id_maquina int,
     id_criptomoeda int,
@@ -158,8 +158,8 @@ create table maquina_componente(
     );
 
 
-
-id int auto_increment primary key,
+create table alerta(
+    id int auto_increment primary key,
 	id_mc int not null,
 	descricao varchar(255),
 	severidade varchar(20) not null,
