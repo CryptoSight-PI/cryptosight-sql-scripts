@@ -104,18 +104,7 @@ create table maquina (
     index idx_maquina_sessao (id_sessao)
 );
 
-create table coleta_rede (
-    id bigint auto_increment primary key,
-    id_maquina int not null,
-    latencia_ms decimal(8,2),
-    jitter_ms decimal(8,2),
-    perda_pct decimal(5,2),
-    data_hora_coleta datetime not null default current_timestamp,
-    criacao timestamp default current_timestamp,
-    atualizacao timestamp default current_timestamp on update current_timestamp,
-    constraint fk_coleta_maquina foreign key (id_maquina) references maquina(id),
-    index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
-);
+
 
 create table componente(
 	id int auto_increment primary key,
@@ -168,7 +157,7 @@ create table alerta(
 	status varchar(10) not null, 
 	data_hora_resolvido datetime null,
 	chave_jira varchar(20),
-	e_reincidente tinyint(1) not null default 0,
+	e_reincidente boolean not null default 0,
 	id_alerta_principal int null,
 	criacao timestamp default current_timestamp,
 	atualizacao timestamp default current_timestamp on update current_timestamp,
@@ -205,10 +194,25 @@ create table medicao_rede (
     latencia_dns int,
     latencia_gateway int,
     timestamp_medicao timestamp default current_timestamp,
+    criacao timestamp default current_timestamp,
+	atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint pk_id_id_farm primary key (id, id_farm),
     constraint fk_id_farm foreign key (id_farm) references farm(id),
 	index idx_timestamp (timestamp_medicao)
 ) auto_increment = 100;
+
+create table coleta_rede (
+    id bigint auto_increment primary key,
+    id_maquina int not null,
+    latencia_ms decimal(8,2),
+    jitter_ms decimal(8,2),
+    perda_pct decimal(5,2),
+    data_hora_coleta datetime not null default current_timestamp,
+    criacao timestamp default current_timestamp,
+    atualizacao timestamp default current_timestamp on update current_timestamp,
+    constraint fk_coleta_maquina foreign key (id_maquina) references maquina(id),
+    index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
+);
 
 
 create table eficiencia_maquina (
@@ -220,10 +224,22 @@ create table eficiencia_maquina (
     shares_rejeitados int,
     shares_stale int,
     timestamp_medicao timestamp default current_timestamp,
-    
+    criacao timestamp default current_timestamp,
+	atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint pk_id_id_maquina primary key (id, id_maquina),
     constraint fk_id_maquina foreign key (id_maquina) references maquina(id)
 ) auto_increment = 100;
 
 CREATE INDEX idx_eficiencia_maquina_tempo 
 ON eficiencia_maquina (id_maquina, timestamp_medicao);
+
+
+create table energia_pue (
+id_registro int  auto_increment primary key,
+id_maquina int,
+soma_energia float,
+hora_registro datetime,
+criacao timestamp default current_timestamp,
+atualizacao timestamp default current_timestamp on update current_timestamp,
+  constraint id_maquina foreign key (id_maquina) references maquina (id)
+);
