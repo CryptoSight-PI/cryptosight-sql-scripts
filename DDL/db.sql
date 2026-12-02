@@ -201,10 +201,9 @@ create table medicao_rede (
 	index idx_timestamp (timestamp_medicao)
 ) auto_increment = 100;
 
-create table coleta_rede (
+create table integridade_rede (
     id bigint auto_increment primary key,
     id_maquina int not null,
-    latencia_ms decimal(8,2),
     jitter_ms decimal(8,2),
     perda_pct decimal(5,2),
     data_hora_coleta datetime not null default current_timestamp,
