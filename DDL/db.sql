@@ -202,7 +202,7 @@ create table medicao_rede (
 ) auto_increment = 100;
 
 create table integridade_rede (
-    id bigint auto_increment primary key,
+    id int auto_increment primary key,
     id_maquina int not null,
     jitter_ms decimal(8,2),
     perda_pct decimal(5,2),
