@@ -50,7 +50,7 @@ insert into empresa (razao_social, senha, telefone, email, nome_fantasia, cnpj) 
 
 select * from empresa;
 
-insert into farm values (1, "cryptosight farm 1", 1, null, default, default);
+insert into farm values (1, "cryptosight farm 1", 1, null, 1000.0, 10 , default, default);
 
 select * from farm;
 
@@ -81,7 +81,14 @@ insert into maquina_componente values(1, 1, 1, 95.00, 10.00, 1, default, default
 (8, 1, 8, 80.00, 30.00, 1, default, default);
 
 select * from maquina_componente;
+select * from componente;
+update maquina_componente set monitorado = 0 where id_componente in (2, 5 , 7 , 8);
+select * from alerta;
 
+
+select * from farm;
+select * from empresa;
+select * from maquina;
 select * from sessao;
 select * from maquina;
 
