@@ -83,7 +83,7 @@ values
 (2, 'Luiz Oliveira', 'Tecnico', '00000000002',
  'luiz@cryptosight.com', 'Urubu100', 1),
 
-(3, 'Clara Reis', 'AnalistaNOC', '00000000003',
+(3, 'Clara Reis', 'AnalistaNoc', '00000000003',
  'clara@cryptosight.com', 'Urubu100', 1);
 
 select * from usuario;
