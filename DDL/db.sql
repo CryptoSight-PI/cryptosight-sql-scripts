@@ -202,15 +202,18 @@ create table medicao_rede (
 ) auto_increment = 100;
 
 create table integridade_rede (
-    id int auto_increment primary key,
-    id_maquina int not null,
-    jitter_ms decimal(8,2),
-    perda_pct decimal(5,2),
-    data_hora_coleta datetime not null default current_timestamp,
-    criacao timestamp default current_timestamp,
-    atualizacao timestamp default current_timestamp on update current_timestamp,
-    constraint fk_coleta_maquina foreign key (id_maquina) references maquina(id),
-    index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
+     id int auto_increment primary key,
+     id_maquina int not null,
+     latencia_ms decimal(8,2),
+     jitter_ms decimal(8,2),
+     perda_pct decimal(5,2),
+     download_mbps decimal(10,2),
+     upload_mbps decimal(10,2),
+     data_hora_coleta datetime not null default current_timestamp,
+     criacao timestamp default current_timestamp,
+     atualizacao timestamp default current_timestamp on update current_timestamp,
+     constraint fk_coleta_maquina foreign key (id_maquina) references maquina(id),
+     index idx_coleta_maquina_data (id_maquina, data_hora_coleta)
 );
 
 
