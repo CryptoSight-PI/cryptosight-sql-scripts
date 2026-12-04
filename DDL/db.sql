@@ -187,13 +187,12 @@ create table pagamento (
 );
 
 
-create table medicao_rede (
+create table medicao_latencia_pool (
 	id int auto_increment,
     id_farm int,
     latencia_pool int,
     latencia_dns int,
     latencia_gateway int,
-    timestamp_medicao timestamp default current_timestamp,
     criacao timestamp default current_timestamp,
 	atualizacao timestamp default current_timestamp on update current_timestamp,
     constraint pk_id_id_farm primary key (id, id_farm),
